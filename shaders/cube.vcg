@@ -1,0 +1,14 @@
+void main
+(
+    float3 vertexPosition : POSITION,
+    float4 vertexColor : COLOR,
+
+    uniform float4x4 mvpMatrix,
+
+    out float4 oPosition : POSITION,
+    out float4 oColor : COLOR0
+)
+{
+    oPosition = mul(mvpMatrix, float4(vertexPosition, 1.0f));
+    oColor = vertexColor;
+}
